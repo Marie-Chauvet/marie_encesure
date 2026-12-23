@@ -1,8 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Parisienne&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Allura&family=Meie+Script&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600;700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:wght@400;600;700&family=Manrope:wght@400;600;700&family=Parisienne&display=swap');
 
 /* =========================================================
    BASE
@@ -17,12 +13,14 @@ html {
 }
 
 body {
-    font-family: "Times New Roman", serif;
+    font-family: 'Manrope', sans-serif;
     margin: 0;
     background-color: #FFFCED;
     color: #1D0873;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
-
 
 /* =========================================================
    HEADER
@@ -30,21 +28,24 @@ body {
 
 header {
     text-align: center;
-    padding: 2.5rem 1.25rem;
+    padding: 2.5rem 1.25rem 3rem;
     background-color: #1D0873;
     color: #FFFCED;
 }
 
 header h1 {
-    margin: 0;
-    font-family: 'Manrope', serif;
-
-    margin: 0 0 1.5rem;
-
-    font-size: clamp(4rem, 3vw, 1.25rem);
+    margin: 0 0 0.75rem;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
     color: #FACC15;
 }
 
+.header-dates {
+    margin: 0;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: #FEF08A;
+    opacity: 0.9;
+}
 
 /* =========================================================
    TITRE PAGE D'ACCUEIL
@@ -55,47 +56,34 @@ header h1 {
     flex-direction: column;
     align-items: center;
     text-align: center;
+    margin: 0;
 }
 
 .titre_marie {
     font-family: 'Parisienne', cursive;
-    font-style: italic;
     font-weight: 400;
-
-    /* S'adapte à la largeur de l'écran */
-    font-size: clamp(2.5rem, 7vw, 3.5rem);
-
+    font-size: clamp(2.5rem, 7vw, 3.8rem);
     color: #FEF08A;
-    margin-top: -0.5rem;
+    margin-bottom: -0.4rem;
 }
 
 .titre_cesure {
     font-family: 'Anton', sans-serif;
-
-    /* Entre environ 3rem sur téléphone et 5.5rem sur ordinateur */
     font-size: clamp(3rem, 11vw, 5.5rem);
-
     color: #FACC15;
     text-transform: uppercase;
-    line-height: 0.9;
+    line-height: 0.92;
     letter-spacing: 0.06rem;
 }
 
 .sous_titre {
     font-family: 'Anton', sans-serif;
-
-    font-size: clamp(0.8rem, 2vw, 0.95rem);
-
+    font-size: clamp(0.85rem, 2vw, 1rem);
     color: #FACC15;
     text-transform: uppercase;
     line-height: 1;
-    letter-spacing: 0.06rem;
-
-    margin-top: 3rem;
-}
-
-.a-propos p {
-	color: #000000;
+    letter-spacing: 0.12rem;
+    margin-top: 2rem;
 }
 
 /* =========================================================
@@ -106,255 +94,206 @@ nav {
     display: flex;
     justify-content: center;
     align-items: center;
-
-    /* Permet à la navigation de passer sur plusieurs lignes */
     flex-wrap: wrap;
-
     gap: 1rem 2rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.25rem;
 }
 
 nav a {
     color: #FFFCED;
     text-decoration: none;
-    font-weight: bold;
-
+    font-weight: 600;
     font-size: clamp(0.9rem, 2vw, 1rem);
-
-    transition: color 0.2s ease;
+    padding-bottom: 0.2rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-nav a:hover {
-    color: #79D1F2;
-}
-
+nav a:hover,
 nav a.active {
     color: #79D1F2;
+    border-bottom-color: #79D1F2;
 }
-
 
 /* =========================================================
    CONTENU PRINCIPAL
    ========================================================= */
 
 main {
+    flex: 1;
     width: min(100% - 2.5rem, 56rem);
     margin: 0 auto;
-
-    /* espace vertical + horizontal */
-    padding: 2.5rem 0;
+    padding: 3rem 0;
 }
-
 
 /* =========================================================
-   SECTION CÉSURE
+   SECTION CÉSURE & CARTES
    ========================================================= */
-
-.cesure {
-    margin-top: 2rem;
-}
 
 .cesure h2 {
     font-family: 'Fraunces', serif;
     text-align: center;
-
-    margin: 0 0 2rem;
-
+    margin: 0 0 2.25rem;
     font-size: clamp(2rem, 5vw, 2.5rem);
-
     color: #1D0873;
 }
 
-.cesure h3 {
-    font-family: 'Manrope', serif;
-
-    margin: 0 0 1.5rem;
-
-    font-size: clamp(1.1rem, 3vw, 1.25rem);
-
-    color: #FACC15;
-}
-
-
-/* =========================================================
-   CARTES
-   ========================================================= */
-
 .cartes {
     display: flex;
-
-    /* Les cartes prennent automatiquement la place disponible */
     gap: clamp(1rem, 3vw, 1.875rem);
 }
 
 .carte {
     flex: 1;
-
-    /* Padding qui s'adapte légèrement */
+    display: flex;
+    flex-direction: column;
     padding: clamp(1.5rem, 4vw, 2.2rem);
-
     background-color: #1D0873;
     border-radius: 0.9rem;
-
     text-decoration: none;
     color: #FFFCED;
-
-    box-shadow: 0 0.25rem 0.95rem rgba(0, 0, 0, 0.08);
-
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+    box-shadow: 0 0.25rem 0.95rem rgba(29, 8, 115, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .carte:hover {
     transform: translateY(-0.3rem);
-
-    box-shadow:
-        0 0.5rem 1.5rem rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0.6rem 1.6rem rgba(29, 8, 115, 0.22);
 }
 
-.carte p,
-.carte span {
+.carte h3 {
+    font-family: 'Manrope', sans-serif;
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.15rem, 3vw, 1.35rem);
+    color: #FACC15;
+}
+
+.carte p {
+    margin: 0;
     font-size: clamp(0.95rem, 2vw, 1rem);
     line-height: 1.5;
+    opacity: 0.92;
 }
 
 .carte img {
     width: 100%;
+    max-width: 14rem;
     height: auto;
-
     display: block;
-
     margin: 2rem auto 0;
+    background-color: #ffffff;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.5rem;
 }
 
+.carte-statut {
+    margin-top: auto;
+    padding-top: 2rem;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #79D1F2;
+}
 
 /* =========================================================
    ARTICLES
    ========================================================= */
 
 article {
-    background-color: white;
-
-    padding: clamp(1.25rem, 4vw, 1.875rem);
-
-    margin-bottom: 1.875rem;
-
+    background-color: #FFFFFF;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    margin-bottom: 1.5rem;
     border-radius: 0.9rem;
-
-    box-shadow:
-        0 0.25rem 0.95rem rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.06);
 }
 
 article h2 {
-    margin-top: 0;
-
-    font-size: clamp(1.5rem, 4vw, 1.75rem);
+    margin: 0 0 1.25rem;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.5rem, 4vw, 1.8rem);
+    color: #1D0873;
 }
 
 article p {
-    line-height: 1.7;
-    color: #000000;
+    margin: 0 0 1rem;
+    line-height: 1.75;
+    color: #1F2937;
     text-align: justify;
-
     font-size: clamp(1rem, 2vw, 1.05rem);
 }
 
-
-/* =========================================================
-   LIENS DANS LES ARTICLES
-   ========================================================= */
+article p:last-child {
+    margin-bottom: 0;
+}
 
 article a {
     color: #1D0873;
-    font-weight: bold;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 article a:hover {
     color: #79D1F2;
 }
 
+article.a-venir p {
+    color: #6B7280;
+    font-style: italic;
+    text-align: left;
+}
 
 /* =========================================================
    FOOTER
    ========================================================= */
 
 footer {
-    padding: 1rem 1.25rem 2rem;
+    padding: 1.5rem 1.25rem 2.25rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #1D0873;
+    opacity: 0.8;
 }
 
 footer p {
-    text-align: center;
+    margin: 0;
 }
 
-
 /* =========================================================
-   TABLETTES / PETITS ÉCRANS
+   TABLETTES & TÉLÉPHONES
    ========================================================= */
 
 @media (max-width: 700px) {
-
     main {
         width: min(100% - 2rem, 56rem);
-        padding-top: 2rem;
+        padding: 2rem 0;
     }
 
     header {
-        padding: 2rem 1rem;
+        padding: 2rem 1rem 2.25rem;
     }
 
     nav {
         gap: 0.75rem 1.25rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1.75rem;
     }
 
     .cartes {
         flex-direction: column;
     }
-
-    .carte {
-        width: 100%;
-    }
-
 }
 
-
-/* =========================================================
-   TÉLÉPHONES
-   ========================================================= */
-
 @media (max-width: 450px) {
-
     html {
         font-size: 15px;
     }
 
     main {
         width: min(100% - 1.5rem, 56rem);
-        padding-top: 1.5rem;
-    }
-
-    header {
-        padding: 1.5rem 0.75rem;
     }
 
     nav {
         flex-direction: column;
-        gap: 0.7rem;
-
-        margin-bottom: 1.5rem;
-    }
-
-    .titre_marie {
-        font-size: clamp(2.3rem, 14vw, 3rem);
-    }
-
-    .titre_cesure {
-        font-size: clamp(3rem, 18vw, 4.5rem);
-    }
-
-    .sous_titre {
-        font-size: 0.8rem;
+        gap: 0.6rem;
     }
 
     article {
@@ -364,5 +303,4 @@ footer p {
     article p {
         text-align: left;
     }
-
 }
